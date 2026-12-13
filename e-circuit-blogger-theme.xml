@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='utf-8'/>
+<meta content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover' name='viewport'/>
+<title>E-Circuit - Free 3D Circuit Sandbox (BLOGGER_NAME)</title>
+<meta content='Build Anything. Power Everything. Hyper-realistic 3D electrical circuit builder sandbox, free in your browser.' name='description'/>
+<meta content='#070b14' name='theme-color'/>
+<!-- ===== OTHER ADS (Monetag / Adsterra popunder, social bar, in-page push): paste the script code on the next line. Leave the PASTE line as it is if you have no code yet. ===== -->
+<!-- PASTE_MONETAG_OR_ADSTERRA_OTHER_ADS_SCRIPT_CODE_HERE -->
+<style>
+html,body{margin:0;padding:0;height:100%;background:#070b14;color:#e6edf7;font-family:system-ui,sans-serif;overflow:hidden}
+#ecBar{display:flex;justify-content:center;align-items:center;min-height:0}
+#ecWrap{position:fixed;inset:0;display:flex;flex-direction:column}
+#ecGame{flex:1 1 auto;width:100%;border:0;display:block;background:#000}
+.pb-slot{display:block}
+body#layout #ecGame{display:none}
+@media (max-width:767px){ #pb-bard{display:none !important} }
+@media (min-width:768px){ #pb-barm{display:none !important} }
+</style>
+</head>
+<body>
+<!-- Layout boxes for ads (Blogger > Layout). An empty box shows no ad. -->
+<b:section class='pb-slot' id='pb-mid' name='Banner 300x250 (side)'></b:section>
+<b:section class='pb-slot' id='pb-barm' name='Banner 320x50 (phone)'></b:section>
+<b:section class='pb-slot' id='pb-bard' name='Banner 468x60 (computer)'></b:section>
+<div id='ecWrap'>
+  <iframe id='ecGame' title='E-Circuit game' src='about:blank'></iframe>
+</div>
+<div id='pbHidden'>
+<b:section class='pb-slot' id='pb-link' name='Direct Link (not used in this E-Circuit version)'></b:section>
+<b:section class='pb-slot' id='pb-scripts' name='Other ads: Popunder / Social Bar / In-Page Push'></b:section>
+</div>
+<script><![CDATA[
+/* E-Circuit theme: the game is shown in the frame above from the link below.
+   Host the game file (e-circuit.html) on any free web host and paste its link
+   in place of PASTE_GAME_LINK_HERE. Keep the quote marks. */
+(function () {
+  "use strict";
+  var GAME_URL = "PASTE_GAME_LINK_HERE";
+  var frame = document.getElementById("ecGame");
+  if (frame && GAME_URL.indexOf("PASTE_") === -1 && /^https:\/\//.test(GAME_URL)) {
+    frame.setAttribute("src", GAME_URL);
+  }
+})();
+]]></script>
+<!-- ===== OTHER ADS (some networks want the code before the body end): paste that code on the next line ===== -->
+
+</body>
+</html>
