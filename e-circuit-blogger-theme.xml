@@ -4,40 +4,59 @@
 <head>
 <meta charset='utf-8'/>
 <meta content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover' name='viewport'/>
-<title>E-Circuit - Free 3D Circuit Sandbox (BLOGGER_NAME)</title>
-<meta content='Build Anything. Power Everything. Hyper-realistic 3D electrical circuit builder sandbox, free in your browser.' name='description'/>
+<title>E-Circuit - 3D Electrical Sandbox (BLOGGER_NAME)</title>
+<meta content='Build Anything. Power Everything. A free 3D electrical circuit sandbox, play in your browser.' name='description'/>
 <meta content='#070b14' name='theme-color'/>
-<!-- ===== OTHER ADS (Monetag / Adsterra popunder, social bar, in-page push): paste the script code on the next line. Leave the PASTE line as it is if you have no code yet. ===== -->
+<!-- ===== OTHER ADS (Popunder, Social Bar, In-Page Push): paste the script code on the next line ===== -->
 <!-- PASTE_MONETAG_OR_ADSTERRA_OTHER_ADS_SCRIPT_CODE_HERE -->
+
 <b:skin><![CDATA[
-html,body{margin:0;padding:0;height:100%;background:#070b14;color:#e6edf7;font-family:system-ui,sans-serif;overflow:hidden}
-#ecBar{display:flex;justify-content:center;align-items:center;min-height:0}
-#ecWrap{position:fixed;inset:0;display:flex;flex-direction:column}
-#ecGame{flex:1 1 auto;width:100%;border:0;display:block;background:#000}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#070b14;color:#e6edf7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#ecApp{position:fixed;inset:0;display:flex;flex-direction:column;max-width:1280px;margin:0 auto}
+#ecTop{display:flex;justify-content:center;align-items:center;min-height:0;padding:4px 0}
+#ecStage{flex:1 1 auto;position:relative;min-height:0}
+#ecGame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+#ecSide{display:flex;justify-content:center;padding:4px 0}
 .pb-slot{display:block}
-body#layout #ecGame{display:none}
+#pbHidden,#bloggerHidden{display:none}
 @media (max-width:767px){ #pb-bard{display:none !important} }
 @media (min-width:768px){ #pb-barm{display:none !important} }
 ]]></b:skin>
+
+<b:template-skin><![CDATA[
+body#layout{background:#f4f4f4;overflow:visible!important;height:auto!important;position:static!important}
+body#layout #ecApp{position:static;max-width:700px;padding:10px;display:block}
+body#layout #ecStage{display:none}
+body#layout #pbHidden,body#layout #bloggerHidden{display:block;background:none;border:0;min-height:0}
+]]></b:template-skin>
 </head>
 <body>
-<!-- Layout boxes for ads (Blogger > Layout). An empty box shows no ad. -->
-<b:section class='pb-slot' id='pb-mid' name='Banner 300x250 (side)'></b:section>
-<b:section class='pb-slot' id='pb-barm' name='Banner 320x50 (phone)'></b:section>
-<b:section class='pb-slot' id='pb-bard' name='Banner 468x60 (computer)'></b:section>
-<div id='ecWrap'>
-  <iframe id='ecGame' title='E-Circuit game' src='about:blank'></iframe>
+<div id='ecApp'>
+  <div id='ecTop'>
+    <b:section class='pb-slot' id='pb-bard' name='Banner 468x60 (computer)'></b:section>
+    <b:section class='pb-slot' id='pb-barm' name='Banner 320x50 (phone)'></b:section>
+  </div>
+  <div id='ecStage'>
+    <iframe id='ecGame' title='E-Circuit game' src='about:blank'></iframe>
+  </div>
+  <div id='ecSide'>
+    <b:section class='pb-slot' id='pb-mid' name='Banner 300x250 (side)'></b:section>
+  </div>
 </div>
 <div id='pbHidden'>
-<b:section class='pb-slot' id='pb-link' name='Direct Link (not used in this E-Circuit version)'></b:section>
-<b:section class='pb-slot' id='pb-scripts' name='Other ads: Popunder / Social Bar / In-Page Push'></b:section>
+  <b:section class='pb-slot' id='pb-link' name='Direct Link (paste only the link)'></b:section>
+  <b:section class='pb-slot' id='pb-scripts' name='Other ads: Popunder / Social Bar / In-Page Push'></b:section>
+</div>
+<div id='bloggerHidden'>
+<b:section class='main' id='page_body' name='Posts' showaddelement='false'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'/>
+</b:section>
 </div>
 <script><![CDATA[
-/* E-Circuit theme: the game is shown in the frame above from the link below.
-   Host the game file (e-circuit.html) on any free web host and paste its link
-   in place of PASTE_GAME_LINK_HERE. Keep the quote marks. */
 (function () {
   "use strict";
+  /* Paste the link to the hosted game file (e-circuit.html) in place of PASTE_GAME_LINK_HERE. Keep the quote marks. */
   var GAME_URL = "PASTE_GAME_LINK_HERE";
   var frame = document.getElementById("ecGame");
   if (frame && GAME_URL.indexOf("PASTE_") === -1 && /^https:\/\//.test(GAME_URL)) {
