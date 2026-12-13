@@ -16,7 +16,7 @@ html,body{height:100%;background:#070b14;color:#e6edf7;font-family:system-ui,-ap
 #ecApp{position:fixed;inset:0;display:flex;flex-direction:column;max-width:1280px;margin:0 auto}
 #ecTop{display:flex;justify-content:center;align-items:center;min-height:0;padding:4px 0}
 #ecStage{flex:1 1 auto;position:relative;min-height:0}
-#ecGame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+#ecGame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#070b14}
 #ecSide{display:flex;justify-content:center;padding:4px 0}
 .pb-slot{display:block}
 #pbHidden,#bloggerHidden{display:none}
@@ -38,7 +38,7 @@ body#layout #pbHidden,body#layout #bloggerHidden{display:block;background:none;b
     <b:section class='pb-slot' id='pb-barm' name='Banner 320x50 (phone)'></b:section>
   </div>
   <div id='ecStage'>
-    <iframe id='ecGame' title='E-Circuit game' src='about:blank'></iframe>
+    <iframe id='ecGame' title='E-Circuit game' src='about:blank' allow='autoplay; fullscreen'></iframe>
   </div>
   <div id='ecSide'>
     <b:section class='pb-slot' id='pb-mid' name='Banner 300x250 (side)'></b:section>
@@ -53,17 +53,21 @@ body#layout #pbHidden,body#layout #bloggerHidden{display:block;background:none;b
 <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'/>
 </b:section>
 </div>
-<script><![CDATA[
+<script>//<![CDATA[
 (function () {
   "use strict";
   /* Paste the link to the hosted game file (e-circuit.html) in place of PASTE_GAME_LINK_HERE. Keep the quote marks. */
   var GAME_URL = "PASTE_GAME_LINK_HERE";
   var frame = document.getElementById("ecGame");
-  if (frame && GAME_URL.indexOf("PASTE_") === -1 && /^https:\/\//.test(GAME_URL)) {
+  if (!frame) return;
+  if (GAME_URL.indexOf("PASTE_") === -1 && /^https:\/\//.test(GAME_URL)) {
     frame.setAttribute("src", GAME_URL);
+  } else {
+    /* No game link yet: show a plain message on the theme background instead of a black box. */
+    frame.setAttribute("srcdoc", '<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#070b14;color:#e6edf7;font-family:system-ui,sans-serif}body{display:flex;align-items:center;justify-content:center;text-align:center;padding:16px}</style></head><body><p>The game will appear here once the game link is added.</p></body></html>');
   }
 })();
-]]></script>
+//]]></script>
 <!-- ===== OTHER ADS (some networks want the code before the body end): paste that code on the next line ===== -->
 
 </body>
