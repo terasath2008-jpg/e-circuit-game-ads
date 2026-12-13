@@ -57,7 +57,7 @@ body#layout #pbHidden,body#layout #bloggerHidden{display:block;background:none;b
 (function () {
   "use strict";
   /* Paste the link to the hosted game file (e-circuit.html) in place of PASTE_GAME_LINK_HERE. Keep the quote marks. */
-  var GAME_URL = "PASTE_GAME_LINK_HERE";
+  var GAME_URL = "https://terasath2008-jpg.github.io/e-circuit-game-ads/e-circuit.html";
   var frame = document.getElementById("ecGame");
   if (!frame) return;
   if (GAME_URL.indexOf("PASTE_") === -1 && /^https:\/\//.test(GAME_URL)) {
